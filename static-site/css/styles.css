@@ -361,9 +361,9 @@ img {
 }
 
 .hero-logo {
-  height: 180px;
+  height: 120px;
   width: auto;
-  margin: 0 auto 2rem auto;
+  margin: 0 auto 1.5rem auto;
   display: block;
   filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
 }
