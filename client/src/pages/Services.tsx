@@ -2,12 +2,12 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { motion } from "framer-motion";
-import { Droplet, Wrench, Thermometer, ShowerHead, Home, ShieldAlert } from "lucide-react";
+import { Droplet, Wrench, Thermometer, ShowerHead, Home, ShieldAlert, Building2, Flame, Hammer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 export default function Services() {
-  const services = [
+  const domesticServices = [
     {
       icon: ShieldAlert,
       title: "Emergency Callouts",
@@ -52,6 +52,37 @@ export default function Services() {
     }
   ];
 
+  const commercialServices = [
+    {
+      icon: Hammer,
+      title: "First Fix Plumbing",
+      description: "Complete roughing-in of pipework, drainage systems, and water supply installation before walls and floors are finished. Ideal for new build projects.",
+      color: "text-slate-600",
+      bg: "bg-slate-50"
+    },
+    {
+      icon: Wrench,
+      title: "Second Fix Plumbing",
+      description: "Final installation of all fixtures, taps, radiators, and fittings after finishing work is complete. Professional completion of your plumbing systems.",
+      color: "text-cyan-600",
+      bg: "bg-cyan-50"
+    },
+    {
+      icon: Flame,
+      title: "District Heating Systems",
+      description: "Specialised installation of district heating solutions for both industrial and domestic applications. Energy-efficient heating distribution systems.",
+      color: "text-amber-600",
+      bg: "bg-amber-50"
+    },
+    {
+      icon: Building2,
+      title: "Commercial Projects",
+      description: "Experienced subcontractors for apartments, schools, libraries, and public buildings. Large-scale plumbing and heating installations delivered on time and within budget.",
+      color: "text-emerald-600",
+      bg: "bg-emerald-50"
+    }
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navigation />
@@ -71,11 +102,22 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Services Grid */}
+      {/* Domestic Services Grid */}
       <section className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4 text-primary">Domestic Plumbing Services</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Professional plumbing solutions for your home. From emergency repairs to complete installations.
+            </p>
+          </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
+            {domesticServices.map((service, index) => (
               <motion.div
                 key={service.title}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -99,6 +141,72 @@ export default function Services() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Commercial & New Build Services */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4 text-primary">Commercial & New Build Services</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Experienced subcontractors for large-scale plumbing and heating projects across Dublin.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            {commercialServices.map((service, index) => (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-white rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-shadow group"
+              >
+                <div className={`w-14 h-14 rounded-xl ${service.bg} ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                  <service.icon className="w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-bold font-heading mb-4 text-primary">{service.title}</h3>
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  {service.description}
+                </p>
+                <Link href="/contact">
+                  <span className="text-sm font-bold text-primary hover:text-secondary cursor-pointer flex items-center">
+                    Get a Quote &rarr;
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Project Types */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-white rounded-2xl p-8 shadow-lg border border-border"
+          >
+            <h3 className="text-2xl font-bold font-heading mb-6 text-primary text-center">Projects We Work On</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {[
+                { name: "Apartments", desc: "New build residential developments" },
+                { name: "Schools", desc: "Educational facilities" },
+                { name: "Libraries", desc: "Public buildings" },
+                { name: "Industrial", desc: "Commercial & industrial sites" }
+              ].map((project) => (
+                <div key={project.name} className="text-center p-4 rounded-xl bg-primary/5">
+                  <h4 className="font-bold text-primary mb-1">{project.name}</h4>
+                  <p className="text-sm text-muted-foreground">{project.desc}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
