@@ -204,19 +204,12 @@ img {
   justify-content: space-between;
 }
 
-.logo {
-  position: relative;
-  height: 40px;
-  width: 180px;
-}
-
-.logo img {
-  height: 240px;
-  width: auto;
-  position: absolute;
-  z-index: 101;
-  top: -10px;
-  left: 0;
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-desktop {
