@@ -210,8 +210,9 @@ img {
 }
 
 .logo img {
-  height: 60px;
+  height: 240px;
   width: auto;
+  margin: -90px 0;
 }
 
 .nav-desktop {
