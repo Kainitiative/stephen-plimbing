@@ -38,8 +38,8 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h1 className="text-4xl md:text-6xl font-heading font-bold mb-6 leading-tight">
-                Reliable Domestic Plumbing <span className="text-secondary">in Dublin</span>
+              <h1 className="text-4xl md:text-6xl font-heading font-bold mb-6 leading-tight text-white">
+                Reliable Domestic Plumbing <span className="text-amber-400">in Dublin</span>
               </h1>
               <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed max-w-lg">
                 S&S Mechanical Installations provides professional, honest, and high-quality plumbing services for homeowners. We are the experts you can trust.
