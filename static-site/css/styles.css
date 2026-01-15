@@ -4,8 +4,8 @@
   --primary: #1e40af;
   --primary-light: #3b82f6;
   --primary-dark: #1e3a8a;
-  --secondary: #f97316;
-  --accent: #f59e0b;
+  --secondary: #60a5fa;
+  --accent: #3b82f6;
   --white: #ffffff;
   --gray-50: #f9fafb;
   --gray-100: #f3f4f6;
@@ -135,12 +135,12 @@ img {
   background-color: var(--accent);
   color: var(--white);
   border-color: var(--accent);
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
 }
 
 .btn-accent:hover {
-  background-color: var(--secondary);
-  border-color: var(--secondary);
+  background-color: var(--primary);
+  border-color: var(--primary);
 }
 
 .btn-outline {
@@ -374,7 +374,7 @@ img {
 }
 
 .hero h1 span {
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 .hero p {
@@ -509,7 +509,7 @@ img {
 .about-image-bg {
   position: absolute;
   inset: 0;
-  background-color: rgba(249, 115, 22, 0.1);
+  background-color: rgba(59, 130, 246, 0.1);
   border-radius: 1rem;
   transform: rotate(3deg) scale(1.05);
 }
