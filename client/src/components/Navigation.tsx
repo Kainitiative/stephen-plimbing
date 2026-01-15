@@ -29,8 +29,8 @@ export function Navigation() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-white/95 backdrop-blur-md shadow-md py-2" : "bg-transparent py-4"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-md ${
+          scrolled ? "py-2" : "py-3"
         }`}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,7 +56,7 @@ export function Navigation() {
                   className={`text-sm font-medium transition-colors hover:text-secondary ${
                     isActive(link.href) 
                       ? "text-primary font-bold" 
-                      : scrolled ? "text-foreground" : "text-white drop-shadow-md md:text-foreground/90 lg:text-white"
+                      : "text-foreground"
                   }`}
                 >
                   {link.name}
@@ -67,7 +67,7 @@ export function Navigation() {
             {/* CTA Buttons */}
             <div className="hidden md:flex items-center gap-4">
               <a href="tel:+353852131096">
-                <Button variant="outline" className={`gap-2 border-primary text-primary hover:bg-primary hover:text-white ${!scrolled && "bg-white/90"}`}>
+                <Button variant="outline" className="gap-2 border-primary text-primary hover:bg-primary hover:text-white">
                   <Phone className="w-4 h-4" />
                   <span className="hidden lg:inline">+353 85 213 1096</span>
                 </Button>
