@@ -205,17 +205,18 @@ img {
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  position: relative;
+  height: 40px;
+  width: 180px;
 }
 
 .logo img {
   height: 240px;
   width: auto;
-  position: relative;
+  position: absolute;
   z-index: 101;
-  top: -20px;
+  top: -10px;
+  left: 0;
 }
 
 .nav-desktop {
